@@ -1,10 +1,13 @@
+import { useState } from 'react';
 import { Search, User, ShoppingCart, Heart, PawPrint } from 'lucide-react';
 import { useCart } from '@/context/CartContext';
 import { useWishlist } from '@/context/WishlistContext';
+import SearchBar from '@/components/SearchBar';
 
 const Header = () => {
   const { totalItems, setIsOpen } = useCart();
   const { totalItems: wishlistCount } = useWishlist();
+  const [searchOpen, setSearchOpen] = useState(false);
 
   return (
     <header className="w-full">
@@ -14,7 +17,7 @@ const Header = () => {
       </div>
 
       {/* Main Nav */}
-      <nav className="bg-card shadow-sm">
+      <nav className="relative bg-card shadow-sm">
         <div className="container mx-auto flex items-center justify-between px-4 py-4">
           <a href="/" className="flex items-center gap-2">
             <PawPrint className="h-8 w-8 text-primary" />
@@ -31,7 +34,7 @@ const Header = () => {
           </ul>
 
           <div className="flex items-center gap-4">
-            <button className="rounded-full p-2 transition-colors hover:bg-muted" aria-label="Search">
+            <button onClick={() => setSearchOpen(true)} className="rounded-full p-2 transition-colors hover:bg-muted" aria-label="Search">
               <Search className="h-5 w-5 text-foreground" />
             </button>
             <a href="/wishlist" className="relative rounded-full p-2 transition-colors hover:bg-muted" aria-label="Wishlist">
@@ -59,6 +62,7 @@ const Header = () => {
             </button>
           </div>
         </div>
+        <SearchBar isOpen={searchOpen} onClose={() => setSearchOpen(false)} />
       </nav>
     </header>
   );
