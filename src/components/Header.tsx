@@ -1,5 +1,6 @@
-import { Search, User, ShoppingCart, PawPrint } from 'lucide-react';
+import { Search, User, ShoppingCart, Heart, PawPrint } from 'lucide-react';
 import { useCart } from '@/context/CartContext';
+import { useWishlist } from '@/context/WishlistContext';
 
 const Header = () => {
   const { totalItems, setIsOpen } = useCart();
