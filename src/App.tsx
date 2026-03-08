@@ -6,6 +6,7 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { CartProvider } from "@/context/CartContext";
 import { WishlistProvider } from "@/context/WishlistContext";
 import CartSidebar from "@/components/CartSidebar";
+import BackToTop from "@/components/BackToTop";
 import Index from "./pages/Index";
 import Shop from "./pages/Shop";
 import ProductDetail from "./pages/ProductDetail";
@@ -22,6 +23,7 @@ const App = () => (
           <Toaster />
           <Sonner />
           <CartSidebar />
+          <BackToTop />
           <BrowserRouter>
             <Routes>
               <Route path="/" element={<Index />} />
