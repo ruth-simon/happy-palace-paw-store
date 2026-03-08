@@ -123,7 +123,18 @@ const Header = () => {
           <ul className="hidden items-center gap-8 md:flex">
             {navLinks.map((link) => (
               <li key={link.label}>
-                <Link to={link.to} className="text-sm font-semibold text-foreground transition-colors hover:text-primary">{link.label}</Link>
+                <Link
+                  to={link.to}
+                  className={cn(
+                    'relative pb-1 text-sm font-semibold transition-colors hover:text-primary',
+                    'after:absolute after:bottom-0 after:left-0 after:h-0.5 after:bg-primary after:transition-all after:duration-300',
+                    isActive(link.to)
+                      ? 'text-primary after:w-full'
+                      : 'text-foreground after:w-0 hover:after:w-full'
+                  )}
+                >
+                  {link.label}
+                </Link>
               </li>
             ))}
           </ul>
