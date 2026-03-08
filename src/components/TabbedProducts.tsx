@@ -9,6 +9,7 @@ import ScrollReveal from './ScrollReveal';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useCart } from '@/context/CartContext';
 import { useWishlist } from '@/context/WishlistContext';
+import { QuickViewModal, QuickViewButton } from './QuickView';
 
 const allProducts = {
   'Cat Food': [
@@ -45,10 +46,19 @@ const allProducts = {
 
 type TabKey = keyof typeof allProducts;
 
+interface QuickViewItem {
+  id: string;
+  name: string;
+  image: string;
+  price: number;
+  category: string;
+}
+
 const TabbedProducts = () => {
   const [activeTab, setActiveTab] = useState<TabKey>('Cat Food');
   const { addItem } = useCart();
   const { toggleItem, isInWishlist } = useWishlist();
+  const [quickView, setQuickView] = useState<QuickViewItem | null>(null);
 
   return (
     <section className="py-16">
@@ -89,40 +99,50 @@ const TabbedProducts = () => {
             exit={{ opacity: 0, y: -20 }}
             transition={{ duration: 0.3 }}
           >
-            {allProducts[activeTab].map((product, i) => (
-              <motion.div
-                key={`${product.name}-${i}`}
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.3, delay: i * 0.05 }}
-                className="group overflow-hidden rounded-2xl bg-card shadow-md transition-all hover:-translate-y-1 hover:shadow-xl"
-              >
-                <div className="relative overflow-hidden">
-                  <img src={product.image} alt={product.name} className="h-44 w-full object-cover transition-transform group-hover:scale-110" />
-                  <button
-                    onClick={() => toggleItem({ id: `${activeTab}-${i}`, name: product.name, image: product.image, price: product.price })}
-                    className="absolute right-3 top-3 rounded-full bg-card/80 p-2 shadow-md transition-transform hover:scale-110"
-                    aria-label="Toggle wishlist"
-                  >
-                    <Heart className={`h-4 w-4 ${isInWishlist(`${activeTab}-${i}`) ? 'fill-primary text-primary' : 'text-muted-foreground'}`} />
-                  </button>
-                  <button
-                    onClick={() => addItem({ id: `${activeTab}-${i}`, name: product.name, image: product.image, price: product.price })}
-                    className="absolute inset-x-0 bottom-0 flex items-center justify-center gap-2 bg-primary/90 py-2 text-sm font-bold text-primary-foreground opacity-0 transition-opacity group-hover:opacity-100"
-                  >
-                    <ShoppingCart className="h-4 w-4" />
-                    Add to Cart
-                  </button>
-                </div>
-                <div className="p-4">
-                  <h3 className="mb-1 text-sm font-bold text-foreground">{product.name}</h3>
-                  <p className="text-lg font-extrabold text-primary">${product.price}</p>
-                </div>
-              </motion.div>
-            ))}
+            {allProducts[activeTab].map((product, i) => {
+              const productId = `${activeTab}-${i}`;
+              return (
+                <motion.div
+                  key={`${product.name}-${i}`}
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.3, delay: i * 0.05 }}
+                  className="group overflow-hidden rounded-2xl bg-card shadow-md transition-all hover:-translate-y-1 hover:shadow-xl"
+                >
+                  <div className="relative overflow-hidden">
+                    <img src={product.image} alt={product.name} className="h-44 w-full object-cover transition-transform group-hover:scale-110" />
+                    <button
+                      onClick={() => toggleItem({ id: productId, name: product.name, image: product.image, price: product.price })}
+                      className="absolute right-3 top-3 rounded-full bg-card/80 p-2 shadow-md transition-transform hover:scale-110"
+                      aria-label="Toggle wishlist"
+                    >
+                      <Heart className={`h-4 w-4 ${isInWishlist(productId) ? 'fill-primary text-primary' : 'text-muted-foreground'}`} />
+                    </button>
+                    <QuickViewButton onClick={() => setQuickView({ id: productId, name: product.name, image: product.image, price: product.price, category: activeTab })} />
+                    <button
+                      onClick={() => addItem({ id: productId, name: product.name, image: product.image, price: product.price })}
+                      className="absolute inset-x-0 bottom-0 flex items-center justify-center gap-2 bg-primary/90 py-2 text-sm font-bold text-primary-foreground opacity-0 transition-opacity group-hover:opacity-100"
+                    >
+                      <ShoppingCart className="h-4 w-4" />
+                      Add to Cart
+                    </button>
+                  </div>
+                  <div className="p-4">
+                    <h3 className="mb-1 text-sm font-bold text-foreground">{product.name}</h3>
+                    <p className="text-lg font-extrabold text-primary">${product.price}</p>
+                  </div>
+                </motion.div>
+              );
+            })}
           </motion.div>
         </AnimatePresence>
       </div>
+
+      <QuickViewModal
+        product={quickView}
+        open={!!quickView}
+        onOpenChange={(open) => { if (!open) setQuickView(null); }}
+      />
     </section>
   );
 };
