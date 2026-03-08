@@ -46,6 +46,7 @@ type TabKey = keyof typeof allProducts;
 
 const TabbedProducts = () => {
   const [activeTab, setActiveTab] = useState<TabKey>('Cat Food');
+  const { addItem } = useCart();
 
   return (
     <section className="py-16">
