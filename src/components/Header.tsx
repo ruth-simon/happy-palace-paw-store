@@ -34,7 +34,7 @@ const Header = () => {
           </ul>
 
           <div className="flex items-center gap-4">
-            <button className="rounded-full p-2 transition-colors hover:bg-muted" aria-label="Search">
+            <button onClick={() => setSearchOpen(true)} className="rounded-full p-2 transition-colors hover:bg-muted" aria-label="Search">
               <Search className="h-5 w-5 text-foreground" />
             </button>
             <a href="/wishlist" className="relative rounded-full p-2 transition-colors hover:bg-muted" aria-label="Wishlist">
