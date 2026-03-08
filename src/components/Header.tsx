@@ -22,13 +22,10 @@ const Header = () => {
           </a>
 
           <ul className="hidden items-center gap-8 md:flex">
-            {['Home', 'Products', 'Collections', 'Blog'].map((link) => (
-              <li key={link}>
-                <a href="#" className="text-sm font-semibold text-foreground transition-colors hover:text-primary">
-                  {link}
-                </a>
-              </li>
-            ))}
+            <li><a href="/" className="text-sm font-semibold text-foreground transition-colors hover:text-primary">Home</a></li>
+            <li><a href="/shop" className="text-sm font-semibold text-foreground transition-colors hover:text-primary">Products</a></li>
+            <li><a href="#" className="text-sm font-semibold text-foreground transition-colors hover:text-primary">Collections</a></li>
+            <li><a href="#" className="text-sm font-semibold text-foreground transition-colors hover:text-primary">Blog</a></li>
           </ul>
 
           <div className="flex items-center gap-4">
