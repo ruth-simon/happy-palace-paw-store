@@ -4,6 +4,7 @@ import productToy from '@/assets/product-toy.jpg';
 import productTreats from '@/assets/product-treats.jpg';
 import productGrooming from '@/assets/product-grooming.jpg';
 import { PawPrint, ShoppingCart } from 'lucide-react';
+import { Link } from 'react-router-dom';
 
 const products = [
   { name: 'Premium Dog Kibble', image: productDogFood, price: 49.99, sale: 34.99, discount: 30 },
@@ -29,7 +30,8 @@ const FeaturedProducts = () => {
 
         <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
           {products.map((product) => (
-            <div
+            <Link
+              to="/product/1"
               key={product.name}
               className="group overflow-hidden rounded-2xl bg-card shadow-md transition-all hover:-translate-y-1 hover:shadow-xl"
             >
@@ -53,7 +55,7 @@ const FeaturedProducts = () => {
                   <span className="text-sm text-muted-foreground line-through">${product.price}</span>
                 </div>
               </div>
-            </div>
+            </Link>
           ))}
         </div>
       </div>
