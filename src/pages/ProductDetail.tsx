@@ -6,6 +6,7 @@ import ProductGallery from '@/components/ProductGallery';
 import ProductReviews from '@/components/ProductReviews';
 import { Star, ShoppingCart, Heart, Truck, Shield, RotateCcw, Minus, Plus, PawPrint, ChevronRight } from 'lucide-react';
 import { toast } from 'sonner';
+import { useCart } from '@/context/CartContext';
 
 import productDogFood from '@/assets/product-dog-food.jpg';
 import heroPets from '@/assets/hero-pets.jpg';
