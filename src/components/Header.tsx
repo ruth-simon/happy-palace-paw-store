@@ -4,6 +4,7 @@ import { useWishlist } from '@/context/WishlistContext';
 
 const Header = () => {
   const { totalItems, setIsOpen } = useCart();
+  const { totalItems: wishlistCount } = useWishlist();
 
   return (
     <header className="w-full">
