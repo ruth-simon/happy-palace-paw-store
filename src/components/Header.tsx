@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Search, User, ShoppingCart, Heart, PawPrint, Menu } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { useCart } from '@/context/CartContext';
 import { useWishlist } from '@/context/WishlistContext';
 import SearchBar from '@/components/SearchBar';
@@ -26,6 +26,8 @@ const Header = () => {
   const [searchOpen, setSearchOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const location = useLocation();
+  const isActive = (to: string) => to === '/' ? location.pathname === '/' : location.pathname.startsWith(to.split('#')[0]);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20);
@@ -121,7 +123,18 @@ const Header = () => {
           <ul className="hidden items-center gap-8 md:flex">
             {navLinks.map((link) => (
               <li key={link.label}>
-                <Link to={link.to} className="text-sm font-semibold text-foreground transition-colors hover:text-primary">{link.label}</Link>
+                <Link
+                  to={link.to}
+                  className={cn(
+                    'relative pb-1 text-sm font-semibold transition-colors hover:text-primary',
+                    'after:absolute after:bottom-0 after:left-0 after:h-0.5 after:bg-primary after:transition-all after:duration-300',
+                    isActive(link.to)
+                      ? 'text-primary after:w-full'
+                      : 'text-foreground after:w-0 hover:after:w-full'
+                  )}
+                >
+                  {link.label}
+                </Link>
               </li>
             ))}
           </ul>
