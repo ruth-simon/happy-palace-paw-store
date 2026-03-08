@@ -1,13 +1,28 @@
 import { useState } from 'react';
-import { Search, User, ShoppingCart, Heart, PawPrint } from 'lucide-react';
+import { Search, User, ShoppingCart, Heart, PawPrint, Menu } from 'lucide-react';
 import { useCart } from '@/context/CartContext';
 import { useWishlist } from '@/context/WishlistContext';
 import SearchBar from '@/components/SearchBar';
+import {
+  Sheet,
+  SheetContent,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+} from '@/components/ui/sheet';
+
+const navLinks = [
+  { label: 'Home', href: '/' },
+  { label: 'Products', href: '/shop' },
+  { label: 'Collections', href: '#' },
+  { label: 'Blog', href: '#' },
+];
 
 const Header = () => {
   const { totalItems, setIsOpen } = useCart();
   const { totalItems: wishlistCount } = useWishlist();
   const [searchOpen, setSearchOpen] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
     <header className="w-full">
@@ -19,6 +34,45 @@ const Header = () => {
       {/* Main Nav */}
       <nav className="relative bg-card shadow-sm">
         <div className="container mx-auto flex items-center justify-between px-4 py-4">
+          {/* Mobile menu trigger */}
+          <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
+            <SheetTrigger asChild>
+              <button className="rounded-full p-2 transition-colors hover:bg-muted md:hidden" aria-label="Menu">
+                <Menu className="h-5 w-5 text-foreground" />
+              </button>
+            </SheetTrigger>
+            <SheetContent side="left" className="w-72">
+              <SheetHeader>
+                <SheetTitle className="flex items-center gap-2">
+                  <PawPrint className="h-6 w-6 text-primary" />
+                  <span className="text-xl font-extrabold text-foreground">
+                    Paw<span className="text-primary">Palace</span>
+                  </span>
+                </SheetTitle>
+              </SheetHeader>
+              <nav className="mt-6 flex flex-col gap-1">
+                {navLinks.map((link) => (
+                  <a
+                    key={link.label}
+                    href={link.href}
+                    onClick={() => setMobileOpen(false)}
+                    className="rounded-lg px-4 py-3 text-base font-semibold text-foreground transition-colors hover:bg-muted hover:text-primary"
+                  >
+                    {link.label}
+                  </a>
+                ))}
+              </nav>
+              <div className="mt-8 border-t border-border pt-6 flex flex-col gap-1">
+                <a href="/wishlist" onClick={() => setMobileOpen(false)} className="flex items-center gap-3 rounded-lg px-4 py-3 text-sm font-medium text-foreground transition-colors hover:bg-muted">
+                  <Heart className="h-5 w-5" /> Wishlist {wishlistCount > 0 && `(${wishlistCount})`}
+                </a>
+                <button onClick={() => { setMobileOpen(false); setIsOpen(true); }} className="flex items-center gap-3 rounded-lg px-4 py-3 text-sm font-medium text-foreground transition-colors hover:bg-muted">
+                  <ShoppingCart className="h-5 w-5" /> Cart {totalItems > 0 && `(${totalItems})`}
+                </button>
+              </div>
+            </SheetContent>
+          </Sheet>
+
           <a href="/" className="flex items-center gap-2">
             <PawPrint className="h-8 w-8 text-primary" />
             <span className="text-2xl font-extrabold text-foreground">
@@ -27,17 +81,18 @@ const Header = () => {
           </a>
 
           <ul className="hidden items-center gap-8 md:flex">
-            <li><a href="/" className="text-sm font-semibold text-foreground transition-colors hover:text-primary">Home</a></li>
-            <li><a href="/shop" className="text-sm font-semibold text-foreground transition-colors hover:text-primary">Products</a></li>
-            <li><a href="#" className="text-sm font-semibold text-foreground transition-colors hover:text-primary">Collections</a></li>
-            <li><a href="#" className="text-sm font-semibold text-foreground transition-colors hover:text-primary">Blog</a></li>
+            {navLinks.map((link) => (
+              <li key={link.label}>
+                <a href={link.href} className="text-sm font-semibold text-foreground transition-colors hover:text-primary">{link.label}</a>
+              </li>
+            ))}
           </ul>
 
           <div className="flex items-center gap-4">
             <button onClick={() => setSearchOpen(true)} className="rounded-full p-2 transition-colors hover:bg-muted" aria-label="Search">
               <Search className="h-5 w-5 text-foreground" />
             </button>
-            <a href="/wishlist" className="relative rounded-full p-2 transition-colors hover:bg-muted" aria-label="Wishlist">
+            <a href="/wishlist" className="relative hidden rounded-full p-2 transition-colors hover:bg-muted md:block" aria-label="Wishlist">
               <Heart className="h-5 w-5 text-foreground" />
               {wishlistCount > 0 && (
                 <span className="absolute -right-1 -top-1 flex h-5 w-5 items-center justify-center rounded-full bg-primary text-xs font-bold text-primary-foreground">
@@ -45,7 +100,7 @@ const Header = () => {
                 </span>
               )}
             </a>
-            <button className="rounded-full p-2 transition-colors hover:bg-muted" aria-label="Account">
+            <button className="hidden rounded-full p-2 transition-colors hover:bg-muted md:block" aria-label="Account">
               <User className="h-5 w-5 text-foreground" />
             </button>
             <button
