@@ -4,10 +4,11 @@ import productCatFood from '@/assets/product-cat-food.jpg';
 import productToy from '@/assets/product-toy.jpg';
 import productTreats from '@/assets/product-treats.jpg';
 import productGrooming from '@/assets/product-grooming.jpg';
-import { ShoppingCart, PawPrint } from 'lucide-react';
+import { ShoppingCart, PawPrint, Heart } from 'lucide-react';
 import ScrollReveal from './ScrollReveal';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useCart } from '@/context/CartContext';
+import { useWishlist } from '@/context/WishlistContext';
 
 const allProducts = {
   'Cat Food': [
