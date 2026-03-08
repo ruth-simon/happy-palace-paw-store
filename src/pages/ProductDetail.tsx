@@ -19,7 +19,14 @@ const productImages = [productDogFood, heroPets, productTreats, productGrooming]
 
 const ProductDetail = () => {
   const navigate = useNavigate();
+  const { id } = useParams<{ id: string }>();
+  const { addViewed } = useRecentlyViewed();
   const [quantity, setQuantity] = useState(1);
+  const [selectedSize, setSelectedSize] = useState('5 lb');
+
+  useEffect(() => {
+    if (id) addViewed(id);
+  }, [id, addViewed]);
   const [selectedSize, setSelectedSize] = useState('5 lb');
   const [selectedTab, setSelectedTab] = useState<'description' | 'ingredients' | 'feeding'>('description');
 

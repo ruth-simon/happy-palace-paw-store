@@ -39,13 +39,15 @@ const App = () => (
     <TooltipProvider>
       <CartProvider>
         <WishlistProvider>
-          <Toaster />
-          <Sonner />
-          <CartSidebar />
-          <BackToTop />
-          <BrowserRouter>
-            <AnimatedRoutes />
-          </BrowserRouter>
+          <RecentlyViewedProvider>
+            <Toaster />
+            <Sonner />
+            <CartSidebar />
+            <BackToTop />
+            <BrowserRouter>
+              <AnimatedRoutes />
+            </BrowserRouter>
+          </RecentlyViewedProvider>
         </WishlistProvider>
       </CartProvider>
     </TooltipProvider>
