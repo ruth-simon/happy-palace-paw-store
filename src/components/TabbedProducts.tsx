@@ -100,6 +100,13 @@ const TabbedProducts = () => {
                 <div className="relative overflow-hidden">
                   <img src={product.image} alt={product.name} className="h-44 w-full object-cover transition-transform group-hover:scale-110" />
                   <button
+                    onClick={() => toggleItem({ id: `${activeTab}-${i}`, name: product.name, image: product.image, price: product.price })}
+                    className="absolute right-3 top-3 rounded-full bg-card/80 p-2 shadow-md transition-transform hover:scale-110"
+                    aria-label="Toggle wishlist"
+                  >
+                    <Heart className={`h-4 w-4 ${isInWishlist(`${activeTab}-${i}`) ? 'fill-primary text-primary' : 'text-muted-foreground'}`} />
+                  </button>
+                  <button
                     onClick={() => addItem({ id: `${activeTab}-${i}`, name: product.name, image: product.image, price: product.price })}
                     className="absolute inset-x-0 bottom-0 flex items-center justify-center gap-2 bg-primary/90 py-2 text-sm font-bold text-primary-foreground opacity-0 transition-opacity group-hover:opacity-100"
                   >

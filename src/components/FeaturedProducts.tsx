@@ -50,6 +50,16 @@ const FeaturedProducts = () => {
                   <button
                     onClick={(e) => {
                       e.preventDefault();
+                      toggleItem({ id: `featured-${i}`, name: product.name, image: product.image, price: product.sale, originalPrice: product.price });
+                    }}
+                    className="absolute right-3 top-3 rounded-full bg-card/80 p-2 shadow-md transition-transform hover:scale-110"
+                    aria-label="Toggle wishlist"
+                  >
+                    <Heart className={`h-4 w-4 ${isInWishlist(`featured-${i}`) ? 'fill-primary text-primary' : 'text-muted-foreground'}`} />
+                  </button>
+                  <button
+                    onClick={(e) => {
+                      e.preventDefault();
                       addItem({ id: `featured-${i}`, name: product.name, image: product.image, price: product.sale });
                     }}
                     className="absolute bottom-3 right-3 rounded-full bg-teal p-2 text-primary-foreground opacity-0 shadow-md transition-opacity group-hover:opacity-100"

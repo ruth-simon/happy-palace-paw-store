@@ -154,8 +154,14 @@ const ProductDetail = () => {
                 <ShoppingCart className="h-5 w-5" />
                 Add to Cart — ${(currentPrice.price * quantity).toFixed(2)}
               </button>
-              <button className="rounded-full border-2 border-border p-3.5 transition-colors hover:border-primary hover:text-primary">
-                <Heart className="h-5 w-5" />
+              <button
+                onClick={() => {
+                  toggleItem({ id: productId, name: 'Premium Organic Dog Kibble', image: productDogFood, price: currentPrice.price, originalPrice: Number(originalPrice) });
+                  toast.success(wishlisted ? 'Removed from wishlist' : 'Added to wishlist!');
+                }}
+                className={`rounded-full border-2 p-3.5 transition-colors ${wishlisted ? 'border-primary bg-primary/10 text-primary' : 'border-border hover:border-primary hover:text-primary'}`}
+              >
+                <Heart className={`h-5 w-5 ${wishlisted ? 'fill-primary' : ''}`} />
               </button>
             </div>
 
