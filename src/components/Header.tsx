@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Search, User, ShoppingCart, Heart, PawPrint, Menu } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useCart } from '@/context/CartContext';
@@ -11,6 +11,7 @@ import {
   SheetTitle,
   SheetTrigger,
 } from '@/components/ui/sheet';
+import { cn } from '@/lib/utils';
 
 const navLinks = [
   { label: 'Home', to: '/' },
@@ -24,17 +25,39 @@ const Header = () => {
   const { totalItems: wishlistCount } = useWishlist();
   const [searchOpen, setSearchOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 20);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   return (
-    <header className="w-full">
+    <header className="sticky top-0 z-50 w-full">
       {/* Announcement Bar */}
-      <div className="bg-primary py-2 text-center text-sm font-semibold text-primary-foreground">
+      <div
+        className={cn(
+          'overflow-hidden bg-primary text-center text-sm font-semibold text-primary-foreground transition-all duration-300',
+          scrolled ? 'max-h-0 py-0' : 'max-h-12 py-2'
+        )}
+      >
         🎉 Use code <span className="font-bold underline">PAWLOVE25</span> for 25% off your first order! Free shipping on orders $50+
       </div>
 
       {/* Main Nav */}
-      <nav className="relative bg-card shadow-sm">
-        <div className="container mx-auto flex items-center justify-between px-4 py-4">
+      <nav
+        className={cn(
+          'relative bg-card transition-all duration-300',
+          scrolled ? 'shadow-md' : 'shadow-sm'
+        )}
+      >
+        <div
+          className={cn(
+            'container mx-auto flex items-center justify-between px-4 transition-all duration-300',
+            scrolled ? 'py-2' : 'py-4'
+          )}
+        >
           {/* Mobile menu trigger */}
           <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
             <SheetTrigger asChild>
@@ -79,8 +102,18 @@ const Header = () => {
           </Sheet>
 
           <Link to="/" className="flex items-center gap-2">
-            <PawPrint className="h-8 w-8 text-primary" />
-            <span className="text-2xl font-extrabold text-foreground">
+            <PawPrint
+              className={cn(
+                'text-primary transition-all duration-300',
+                scrolled ? 'h-6 w-6' : 'h-8 w-8'
+              )}
+            />
+            <span
+              className={cn(
+                'font-extrabold text-foreground transition-all duration-300',
+                scrolled ? 'text-xl' : 'text-2xl'
+              )}
+            >
               Paw<span className="text-primary">Palace</span>
             </span>
           </Link>
