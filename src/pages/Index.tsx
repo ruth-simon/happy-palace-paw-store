@@ -7,6 +7,7 @@ import WhyChooseUs from '@/components/WhyChooseUs';
 import TabbedProducts from '@/components/TabbedProducts';
 import Testimonials from '@/components/Testimonials';
 import BlogSection from '@/components/BlogSection';
+import RecentlyViewed from '@/components/RecentlyViewed';
 import Footer from '@/components/Footer';
 
 const Index = () => {
@@ -21,6 +22,7 @@ const Index = () => {
       <TabbedProducts />
       <Testimonials />
       <BlogSection />
+      <RecentlyViewed />
       <Footer />
     </div>
   );

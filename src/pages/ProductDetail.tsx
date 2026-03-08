@@ -1,5 +1,6 @@
-import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useState, useEffect } from 'react';
+import { useNavigate, useParams } from 'react-router-dom';
+import { useRecentlyViewed } from '@/context/RecentlyViewedContext';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import ProductGallery from '@/components/ProductGallery';
@@ -18,8 +19,14 @@ const productImages = [productDogFood, heroPets, productTreats, productGrooming]
 
 const ProductDetail = () => {
   const navigate = useNavigate();
+  const { id } = useParams<{ id: string }>();
+  const { addViewed } = useRecentlyViewed();
   const [quantity, setQuantity] = useState(1);
   const [selectedSize, setSelectedSize] = useState('5 lb');
+
+  useEffect(() => {
+    if (id) addViewed(id);
+  }, [id, addViewed]);
   const [selectedTab, setSelectedTab] = useState<'description' | 'ingredients' | 'feeding'>('description');
 
   const sizes = [
