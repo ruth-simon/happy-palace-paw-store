@@ -5,6 +5,8 @@ import productToy from '@/assets/product-toy.jpg';
 import productTreats from '@/assets/product-treats.jpg';
 import productGrooming from '@/assets/product-grooming.jpg';
 import { ShoppingCart, PawPrint } from 'lucide-react';
+import ScrollReveal from './ScrollReveal';
+import { motion, AnimatePresence } from 'framer-motion';
 
 const allProducts = {
   'Cat Food': [
@@ -47,55 +49,65 @@ const TabbedProducts = () => {
   return (
     <section className="py-16">
       <div className="container mx-auto px-4">
-        <div className="paw-divider mb-10">
-          <PawPrint className="h-6 w-6 text-primary" />
-        </div>
-        <h2 className="mb-8 text-center text-3xl font-extrabold text-foreground">
-          Browse by <span className="text-primary">Pet Type</span>
-        </h2>
+        <ScrollReveal>
+          <div className="paw-divider mb-10">
+            <PawPrint className="h-6 w-6 text-primary" />
+          </div>
+          <h2 className="mb-8 text-center text-3xl font-extrabold text-foreground">
+            Browse by <span className="text-primary">Pet Type</span>
+          </h2>
+        </ScrollReveal>
 
-        {/* Tabs */}
-        <div className="mb-8 flex justify-center gap-2">
-          {(Object.keys(allProducts) as TabKey[]).map((tab) => (
-            <button
-              key={tab}
-              onClick={() => setActiveTab(tab)}
-              className={`rounded-full px-6 py-2 text-sm font-bold transition-all ${
-                activeTab === tab
-                  ? 'bg-primary text-primary-foreground shadow-md'
-                  : 'bg-muted text-muted-foreground hover:bg-primary/10'
-              }`}
-            >
-              {tab}
-            </button>
-          ))}
-        </div>
+        <ScrollReveal delay={0.1}>
+          <div className="mb-8 flex justify-center gap-2">
+            {(Object.keys(allProducts) as TabKey[]).map((tab) => (
+              <button
+                key={tab}
+                onClick={() => setActiveTab(tab)}
+                className={`rounded-full px-6 py-2 text-sm font-bold transition-all ${
+                  activeTab === tab
+                    ? 'bg-primary text-primary-foreground shadow-md'
+                    : 'bg-muted text-muted-foreground hover:bg-primary/10'
+                }`}
+              >
+                {tab}
+              </button>
+            ))}
+          </div>
+        </ScrollReveal>
 
-        {/* Product grid */}
-        <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
-          {allProducts[activeTab].map((product, i) => (
-            <div
-              key={`${product.name}-${i}`}
-              className="group overflow-hidden rounded-2xl bg-card shadow-md transition-all hover:-translate-y-1 hover:shadow-xl"
-            >
-              <div className="relative overflow-hidden">
-                <img
-                  src={product.image}
-                  alt={product.name}
-                  className="h-44 w-full object-cover transition-transform group-hover:scale-110"
-                />
-                <button className="absolute inset-x-0 bottom-0 flex items-center justify-center gap-2 bg-primary/90 py-2 text-sm font-bold text-primary-foreground opacity-0 transition-opacity group-hover:opacity-100">
-                  <ShoppingCart className="h-4 w-4" />
-                  Add to Cart
-                </button>
-              </div>
-              <div className="p-4">
-                <h3 className="mb-1 text-sm font-bold text-foreground">{product.name}</h3>
-                <p className="text-lg font-extrabold text-primary">${product.price}</p>
-              </div>
-            </div>
-          ))}
-        </div>
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={activeTab}
+            className="grid grid-cols-2 gap-4 md:grid-cols-4"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -20 }}
+            transition={{ duration: 0.3 }}
+          >
+            {allProducts[activeTab].map((product, i) => (
+              <motion.div
+                key={`${product.name}-${i}`}
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.3, delay: i * 0.05 }}
+                className="group overflow-hidden rounded-2xl bg-card shadow-md transition-all hover:-translate-y-1 hover:shadow-xl"
+              >
+                <div className="relative overflow-hidden">
+                  <img src={product.image} alt={product.name} className="h-44 w-full object-cover transition-transform group-hover:scale-110" />
+                  <button className="absolute inset-x-0 bottom-0 flex items-center justify-center gap-2 bg-primary/90 py-2 text-sm font-bold text-primary-foreground opacity-0 transition-opacity group-hover:opacity-100">
+                    <ShoppingCart className="h-4 w-4" />
+                    Add to Cart
+                  </button>
+                </div>
+                <div className="p-4">
+                  <h3 className="mb-1 text-sm font-bold text-foreground">{product.name}</h3>
+                  <p className="text-lg font-extrabold text-primary">${product.price}</p>
+                </div>
+              </motion.div>
+            ))}
+          </motion.div>
+        </AnimatePresence>
       </div>
     </section>
   );

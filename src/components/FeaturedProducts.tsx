@@ -5,6 +5,7 @@ import productTreats from '@/assets/product-treats.jpg';
 import productGrooming from '@/assets/product-grooming.jpg';
 import { PawPrint, ShoppingCart } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import ScrollReveal from './ScrollReveal';
 
 const products = [
   { name: 'Premium Dog Kibble', image: productDogFood, price: 49.99, sale: 34.99, discount: 30 },
@@ -18,44 +19,43 @@ const FeaturedProducts = () => {
   return (
     <section id="products" className="py-16">
       <div className="container mx-auto px-4">
-        <div className="paw-divider mb-10">
-          <PawPrint className="h-6 w-6 text-teal" />
-        </div>
-        <h2 className="mb-2 text-center text-3xl font-extrabold text-foreground">
-          Today's <span className="text-teal">Fresh Products</span>
-        </h2>
-        <p className="mb-10 text-center text-muted-foreground">
-          Hand-picked healthy options for your beloved pets
-        </p>
+        <ScrollReveal>
+          <div className="paw-divider mb-10">
+            <PawPrint className="h-6 w-6 text-teal" />
+          </div>
+          <h2 className="mb-2 text-center text-3xl font-extrabold text-foreground">
+            Today's <span className="text-teal">Fresh Products</span>
+          </h2>
+          <p className="mb-10 text-center text-muted-foreground">
+            Hand-picked healthy options for your beloved pets
+          </p>
+        </ScrollReveal>
 
         <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
-          {products.map((product) => (
-            <Link
-              to="/product/1"
-              key={product.name}
-              className="group overflow-hidden rounded-2xl bg-card shadow-md transition-all hover:-translate-y-1 hover:shadow-xl"
-            >
-              <div className="relative overflow-hidden">
-                <img
-                  src={product.image}
-                  alt={product.name}
-                  className="h-48 w-full object-cover transition-transform group-hover:scale-110"
-                />
-                <span className="absolute left-3 top-3 rounded-full bg-primary px-3 py-1 text-xs font-bold text-primary-foreground">
-                  -{product.discount}%
-                </span>
-                <button className="absolute bottom-3 right-3 rounded-full bg-teal p-2 text-primary-foreground opacity-0 shadow-md transition-opacity group-hover:opacity-100">
-                  <ShoppingCart className="h-4 w-4" />
-                </button>
-              </div>
-              <div className="p-4">
-                <h3 className="mb-2 text-sm font-bold text-foreground">{product.name}</h3>
-                <div className="flex items-center gap-2">
-                  <span className="text-lg font-extrabold text-primary">${product.sale}</span>
-                  <span className="text-sm text-muted-foreground line-through">${product.price}</span>
+          {products.map((product, i) => (
+            <ScrollReveal key={product.name} delay={i * 0.08}>
+              <Link
+                to="/product/1"
+                className="group block overflow-hidden rounded-2xl bg-card shadow-md transition-all hover:-translate-y-1 hover:shadow-xl"
+              >
+                <div className="relative overflow-hidden">
+                  <img src={product.image} alt={product.name} className="h-48 w-full object-cover transition-transform group-hover:scale-110" />
+                  <span className="absolute left-3 top-3 rounded-full bg-primary px-3 py-1 text-xs font-bold text-primary-foreground">
+                    -{product.discount}%
+                  </span>
+                  <button className="absolute bottom-3 right-3 rounded-full bg-teal p-2 text-primary-foreground opacity-0 shadow-md transition-opacity group-hover:opacity-100">
+                    <ShoppingCart className="h-4 w-4" />
+                  </button>
                 </div>
-              </div>
-            </Link>
+                <div className="p-4">
+                  <h3 className="mb-2 text-sm font-bold text-foreground">{product.name}</h3>
+                  <div className="flex items-center gap-2">
+                    <span className="text-lg font-extrabold text-primary">${product.sale}</span>
+                    <span className="text-sm text-muted-foreground line-through">${product.price}</span>
+                  </div>
+                </div>
+              </Link>
+            </ScrollReveal>
           ))}
         </div>
       </div>
