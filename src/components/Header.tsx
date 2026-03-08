@@ -1,6 +1,9 @@
 import { Search, User, ShoppingCart, PawPrint } from 'lucide-react';
+import { useCart } from '@/context/CartContext';
 
 const Header = () => {
+  const { totalItems, setIsOpen } = useCart();
+
   return (
     <header className="w-full">
       {/* Announcement Bar */}
@@ -11,7 +14,6 @@ const Header = () => {
       {/* Main Nav */}
       <nav className="bg-card shadow-sm">
         <div className="container mx-auto flex items-center justify-between px-4 py-4">
-          {/* Logo */}
           <a href="/" className="flex items-center gap-2">
             <PawPrint className="h-8 w-8 text-primary" />
             <span className="text-2xl font-extrabold text-foreground">
@@ -19,21 +21,16 @@ const Header = () => {
             </span>
           </a>
 
-          {/* Nav Links */}
           <ul className="hidden items-center gap-8 md:flex">
             {['Home', 'Products', 'Collections', 'Blog'].map((link) => (
               <li key={link}>
-                <a
-                  href="#"
-                  className="text-sm font-semibold text-foreground transition-colors hover:text-primary"
-                >
+                <a href="#" className="text-sm font-semibold text-foreground transition-colors hover:text-primary">
                   {link}
                 </a>
               </li>
             ))}
           </ul>
 
-          {/* Icons */}
           <div className="flex items-center gap-4">
             <button className="rounded-full p-2 transition-colors hover:bg-muted" aria-label="Search">
               <Search className="h-5 w-5 text-foreground" />
@@ -41,11 +38,17 @@ const Header = () => {
             <button className="rounded-full p-2 transition-colors hover:bg-muted" aria-label="Account">
               <User className="h-5 w-5 text-foreground" />
             </button>
-            <button className="relative rounded-full p-2 transition-colors hover:bg-muted" aria-label="Cart">
+            <button
+              onClick={() => setIsOpen(true)}
+              className="relative rounded-full p-2 transition-colors hover:bg-muted"
+              aria-label="Cart"
+            >
               <ShoppingCart className="h-5 w-5 text-foreground" />
-              <span className="absolute -right-1 -top-1 flex h-5 w-5 items-center justify-center rounded-full bg-primary text-xs font-bold text-primary-foreground">
-                3
-              </span>
+              {totalItems > 0 && (
+                <span className="absolute -right-1 -top-1 flex h-5 w-5 items-center justify-center rounded-full bg-primary text-xs font-bold text-primary-foreground">
+                  {totalItems}
+                </span>
+              )}
             </button>
           </div>
         </div>

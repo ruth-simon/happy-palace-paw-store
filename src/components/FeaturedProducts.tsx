@@ -45,7 +45,13 @@ const FeaturedProducts = () => {
                   <span className="absolute left-3 top-3 rounded-full bg-primary px-3 py-1 text-xs font-bold text-primary-foreground">
                     -{product.discount}%
                   </span>
-                  <button className="absolute bottom-3 right-3 rounded-full bg-teal p-2 text-primary-foreground opacity-0 shadow-md transition-opacity group-hover:opacity-100">
+                  <button
+                    onClick={(e) => {
+                      e.preventDefault();
+                      addItem({ id: `featured-${i}`, name: product.name, image: product.image, price: product.sale });
+                    }}
+                    className="absolute bottom-3 right-3 rounded-full bg-teal p-2 text-primary-foreground opacity-0 shadow-md transition-opacity group-hover:opacity-100"
+                  >
                     <ShoppingCart className="h-4 w-4" />
                   </button>
                 </div>

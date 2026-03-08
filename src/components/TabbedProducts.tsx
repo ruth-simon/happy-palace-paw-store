@@ -97,7 +97,10 @@ const TabbedProducts = () => {
               >
                 <div className="relative overflow-hidden">
                   <img src={product.image} alt={product.name} className="h-44 w-full object-cover transition-transform group-hover:scale-110" />
-                  <button className="absolute inset-x-0 bottom-0 flex items-center justify-center gap-2 bg-primary/90 py-2 text-sm font-bold text-primary-foreground opacity-0 transition-opacity group-hover:opacity-100">
+                  <button
+                    onClick={() => addItem({ id: `${activeTab}-${i}`, name: product.name, image: product.image, price: product.price })}
+                    className="absolute inset-x-0 bottom-0 flex items-center justify-center gap-2 bg-primary/90 py-2 text-sm font-bold text-primary-foreground opacity-0 transition-opacity group-hover:opacity-100"
+                  >
                     <ShoppingCart className="h-4 w-4" />
                     Add to Cart
                   </button>
