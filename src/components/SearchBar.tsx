@@ -1,5 +1,6 @@
 import { useState, useRef, useEffect, useMemo } from 'react';
 import { Search, X } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import { products } from '@/data/products';
 import { AnimatePresence, motion } from 'framer-motion';
 
