@@ -23,6 +23,7 @@ const App = () => (
           <Toaster />
           <Sonner />
           <CartSidebar />
+          <BackToTop />
           <BrowserRouter>
             <Routes>
               <Route path="/" element={<Index />} />
