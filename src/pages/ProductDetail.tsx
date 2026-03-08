@@ -33,6 +33,9 @@ const ProductDetail = () => {
   const originalPrice = (currentPrice.price * 1.3).toFixed(2);
 
   const { addItem } = useCart();
+  const { toggleItem, isInWishlist } = useWishlist();
+  const productId = `dog-kibble-${selectedSize}`;
+  const wishlisted = isInWishlist(productId);
 
   const handleAddToCart = () => {
     addItem(
