@@ -4,6 +4,7 @@ import productToy from '@/assets/product-toy.jpg';
 import productTreats from '@/assets/product-treats.jpg';
 import productGrooming from '@/assets/product-grooming.jpg';
 import { PawPrint, ShoppingCart } from 'lucide-react';
+import { Link } from 'react-router-dom';
 
 const products = [
   { name: 'Premium Dog Kibble', image: productDogFood, price: 49.99, sale: 34.99, discount: 30 },
