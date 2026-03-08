@@ -1,8 +1,10 @@
-import { Search, User, ShoppingCart, PawPrint } from 'lucide-react';
+import { Search, User, ShoppingCart, Heart, PawPrint } from 'lucide-react';
 import { useCart } from '@/context/CartContext';
+import { useWishlist } from '@/context/WishlistContext';
 
 const Header = () => {
   const { totalItems, setIsOpen } = useCart();
+  const { totalItems: wishlistCount } = useWishlist();
 
   return (
     <header className="w-full">
@@ -32,6 +34,14 @@ const Header = () => {
             <button className="rounded-full p-2 transition-colors hover:bg-muted" aria-label="Search">
               <Search className="h-5 w-5 text-foreground" />
             </button>
+            <a href="/wishlist" className="relative rounded-full p-2 transition-colors hover:bg-muted" aria-label="Wishlist">
+              <Heart className="h-5 w-5 text-foreground" />
+              {wishlistCount > 0 && (
+                <span className="absolute -right-1 -top-1 flex h-5 w-5 items-center justify-center rounded-full bg-primary text-xs font-bold text-primary-foreground">
+                  {wishlistCount}
+                </span>
+              )}
+            </a>
             <button className="rounded-full p-2 transition-colors hover:bg-muted" aria-label="Account">
               <User className="h-5 w-5 text-foreground" />
             </button>
