@@ -1,10 +1,13 @@
+import { useState } from 'react';
 import { Search, User, ShoppingCart, Heart, PawPrint } from 'lucide-react';
 import { useCart } from '@/context/CartContext';
 import { useWishlist } from '@/context/WishlistContext';
+import SearchBar from '@/components/SearchBar';
 
 const Header = () => {
   const { totalItems, setIsOpen } = useCart();
   const { totalItems: wishlistCount } = useWishlist();
+  const [searchOpen, setSearchOpen] = useState(false);
 
   return (
     <header className="w-full">
