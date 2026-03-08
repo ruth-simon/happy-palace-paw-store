@@ -26,6 +26,8 @@ const Header = () => {
   const [searchOpen, setSearchOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const location = useLocation();
+  const isActive = (to: string) => to === '/' ? location.pathname === '/' : location.pathname.startsWith(to.split('#')[0]);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20);
