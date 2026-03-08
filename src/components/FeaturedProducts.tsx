@@ -30,7 +30,8 @@ const FeaturedProducts = () => {
 
         <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
           {products.map((product) => (
-            <div
+            <Link
+              to="/product/1"
               key={product.name}
               className="group overflow-hidden rounded-2xl bg-card shadow-md transition-all hover:-translate-y-1 hover:shadow-xl"
             >
