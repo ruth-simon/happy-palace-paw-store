@@ -17,7 +17,7 @@ const Header = () => {
       </div>
 
       {/* Main Nav */}
-      <nav className="bg-card shadow-sm">
+      <nav className="relative bg-card shadow-sm">
         <div className="container mx-auto flex items-center justify-between px-4 py-4">
           <a href="/" className="flex items-center gap-2">
             <PawPrint className="h-8 w-8 text-primary" />
