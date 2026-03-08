@@ -19,6 +19,7 @@ const products = [
 
 const FeaturedProducts = () => {
   const { addItem } = useCart();
+  const { toggleItem, isInWishlist } = useWishlist();
   return (
     <section id="products" className="py-16">
       <div className="container mx-auto px-4">
