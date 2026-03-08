@@ -3,10 +3,11 @@ import productCatFood from '@/assets/product-cat-food.jpg';
 import productToy from '@/assets/product-toy.jpg';
 import productTreats from '@/assets/product-treats.jpg';
 import productGrooming from '@/assets/product-grooming.jpg';
-import { PawPrint, ShoppingCart } from 'lucide-react';
+import { PawPrint, ShoppingCart, Heart } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import ScrollReveal from './ScrollReveal';
 import { useCart } from '@/context/CartContext';
+import { useWishlist } from '@/context/WishlistContext';
 
 const products = [
   { name: 'Premium Dog Kibble', image: productDogFood, price: 49.99, sale: 34.99, discount: 30 },
