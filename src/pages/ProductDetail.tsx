@@ -27,7 +27,6 @@ const ProductDetail = () => {
   useEffect(() => {
     if (id) addViewed(id);
   }, [id, addViewed]);
-  const [selectedSize, setSelectedSize] = useState('5 lb');
   const [selectedTab, setSelectedTab] = useState<'description' | 'ingredients' | 'feeding'>('description');
 
   const sizes = [
