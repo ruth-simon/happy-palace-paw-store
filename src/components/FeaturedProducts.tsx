@@ -55,7 +55,7 @@ const FeaturedProducts = () => {
                   <span className="text-sm text-muted-foreground line-through">${product.price}</span>
                 </div>
               </div>
-            </div>
+            </Link>
           ))}
         </div>
       </div>
