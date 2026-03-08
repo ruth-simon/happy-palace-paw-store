@@ -6,6 +6,7 @@ import ProductGallery from '@/components/ProductGallery';
 import ProductReviews from '@/components/ProductReviews';
 import { Star, ShoppingCart, Heart, Truck, Shield, RotateCcw, Minus, Plus, PawPrint, ChevronRight } from 'lucide-react';
 import { toast } from 'sonner';
+import { useCart } from '@/context/CartContext';
 
 import productDogFood from '@/assets/product-dog-food.jpg';
 import heroPets from '@/assets/hero-pets.jpg';
@@ -30,10 +31,14 @@ const ProductDetail = () => {
   const currentPrice = sizes.find((s) => s.label === selectedSize)!;
   const originalPrice = (currentPrice.price * 1.3).toFixed(2);
 
+  const { addItem } = useCart();
+
   const handleAddToCart = () => {
-    toast.success(`Added ${quantity}x Premium Dog Kibble (${selectedSize}) to cart!`, {
-      description: `$${(currentPrice.price * quantity).toFixed(2)} total`,
-    });
+    addItem(
+      { id: `dog-kibble-${selectedSize}`, name: 'Premium Organic Dog Kibble', image: productDogFood, price: currentPrice.price, size: selectedSize },
+      quantity
+    );
+    toast.success(`Added ${quantity}x Premium Dog Kibble (${selectedSize}) to cart!`);
   };
 
   return (

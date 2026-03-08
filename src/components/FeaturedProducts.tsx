@@ -6,6 +6,7 @@ import productGrooming from '@/assets/product-grooming.jpg';
 import { PawPrint, ShoppingCart } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import ScrollReveal from './ScrollReveal';
+import { useCart } from '@/context/CartContext';
 
 const products = [
   { name: 'Premium Dog Kibble', image: productDogFood, price: 49.99, sale: 34.99, discount: 30 },
@@ -16,6 +17,7 @@ const products = [
 ];
 
 const FeaturedProducts = () => {
+  const { addItem } = useCart();
   return (
     <section id="products" className="py-16">
       <div className="container mx-auto px-4">
@@ -43,7 +45,13 @@ const FeaturedProducts = () => {
                   <span className="absolute left-3 top-3 rounded-full bg-primary px-3 py-1 text-xs font-bold text-primary-foreground">
                     -{product.discount}%
                   </span>
-                  <button className="absolute bottom-3 right-3 rounded-full bg-teal p-2 text-primary-foreground opacity-0 shadow-md transition-opacity group-hover:opacity-100">
+                  <button
+                    onClick={(e) => {
+                      e.preventDefault();
+                      addItem({ id: `featured-${i}`, name: product.name, image: product.image, price: product.sale });
+                    }}
+                    className="absolute bottom-3 right-3 rounded-full bg-teal p-2 text-primary-foreground opacity-0 shadow-md transition-opacity group-hover:opacity-100"
+                  >
                     <ShoppingCart className="h-4 w-4" />
                   </button>
                 </div>
