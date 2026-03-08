@@ -7,6 +7,7 @@ import productGrooming from '@/assets/product-grooming.jpg';
 import { ShoppingCart, PawPrint } from 'lucide-react';
 import ScrollReveal from './ScrollReveal';
 import { motion, AnimatePresence } from 'framer-motion';
+import { useCart } from '@/context/CartContext';
 
 const allProducts = {
   'Cat Food': [
