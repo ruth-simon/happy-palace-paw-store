@@ -62,6 +62,7 @@ const Header = () => {
             </button>
           </div>
         </div>
+        <SearchBar isOpen={searchOpen} onClose={() => setSearchOpen(false)} />
       </nav>
     </header>
   );
