@@ -1,5 +1,6 @@
 import { useState, useRef, useEffect, useMemo } from 'react';
 import { Search, X } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import { products } from '@/data/products';
 import { AnimatePresence, motion } from 'framer-motion';
 
@@ -66,8 +67,8 @@ const SearchBar = ({ isOpen, onClose }: { isOpen: boolean; onClose: () => void }
                   <ul className="divide-y divide-border">
                     {results.map(p => (
                       <li key={p.id}>
-                        <a
-                          href={`/product/${p.id}`}
+                        <Link
+                          to={`/product/${p.id}`}
                           onClick={onClose}
                           className="flex items-center gap-4 rounded-md px-2 py-3 transition-colors hover:bg-muted"
                         >
@@ -82,7 +83,7 @@ const SearchBar = ({ isOpen, onClose }: { isOpen: boolean; onClose: () => void }
                               <p className="text-xs text-muted-foreground line-through">${p.originalPrice.toFixed(2)}</p>
                             )}
                           </div>
-                        </a>
+                        </Link>
                       </li>
                     ))}
                   </ul>
