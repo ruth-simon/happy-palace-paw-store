@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Search, User, ShoppingCart, Heart, PawPrint, Menu } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import { useCart } from '@/context/CartContext';
 import { useWishlist } from '@/context/WishlistContext';
 import SearchBar from '@/components/SearchBar';
@@ -12,10 +13,10 @@ import {
 } from '@/components/ui/sheet';
 
 const navLinks = [
-  { label: 'Home', href: '/' },
-  { label: 'Products', href: '/shop' },
-  { label: 'Collections', href: '#' },
-  { label: 'Blog', href: '#' },
+  { label: 'Home', to: '/' },
+  { label: 'Products', to: '/shop' },
+  { label: 'Collections', to: '/shop#collections' },
+  { label: 'Blog', to: '/shop#blog' },
 ];
 
 const Header = () => {
@@ -52,20 +53,24 @@ const Header = () => {
               </SheetHeader>
               <nav className="mt-6 flex flex-col gap-1">
                 {navLinks.map((link) => (
-                  <a
+                  <Link
                     key={link.label}
-                    href={link.href}
+                    to={link.to}
                     onClick={() => setMobileOpen(false)}
                     className="rounded-lg px-4 py-3 text-base font-semibold text-foreground transition-colors hover:bg-muted hover:text-primary"
                   >
                     {link.label}
-                  </a>
+                  </Link>
                 ))}
               </nav>
-              <div className="mt-8 border-t border-border pt-6 flex flex-col gap-1">
-                <a href="/wishlist" onClick={() => setMobileOpen(false)} className="flex items-center gap-3 rounded-lg px-4 py-3 text-sm font-medium text-foreground transition-colors hover:bg-muted">
+              <div className="mt-8 flex flex-col gap-1 border-t border-border pt-6">
+                <Link
+                  to="/wishlist"
+                  onClick={() => setMobileOpen(false)}
+                  className="flex items-center gap-3 rounded-lg px-4 py-3 text-sm font-medium text-foreground transition-colors hover:bg-muted"
+                >
                   <Heart className="h-5 w-5" /> Wishlist {wishlistCount > 0 && `(${wishlistCount})`}
-                </a>
+                </Link>
                 <button onClick={() => { setMobileOpen(false); setIsOpen(true); }} className="flex items-center gap-3 rounded-lg px-4 py-3 text-sm font-medium text-foreground transition-colors hover:bg-muted">
                   <ShoppingCart className="h-5 w-5" /> Cart {totalItems > 0 && `(${totalItems})`}
                 </button>
@@ -73,17 +78,17 @@ const Header = () => {
             </SheetContent>
           </Sheet>
 
-          <a href="/" className="flex items-center gap-2">
+          <Link to="/" className="flex items-center gap-2">
             <PawPrint className="h-8 w-8 text-primary" />
             <span className="text-2xl font-extrabold text-foreground">
               Paw<span className="text-primary">Palace</span>
             </span>
-          </a>
+          </Link>
 
           <ul className="hidden items-center gap-8 md:flex">
             {navLinks.map((link) => (
               <li key={link.label}>
-                <a href={link.href} className="text-sm font-semibold text-foreground transition-colors hover:text-primary">{link.label}</a>
+                <Link to={link.to} className="text-sm font-semibold text-foreground transition-colors hover:text-primary">{link.label}</Link>
               </li>
             ))}
           </ul>
@@ -92,14 +97,14 @@ const Header = () => {
             <button onClick={() => setSearchOpen(true)} className="rounded-full p-2 transition-colors hover:bg-muted" aria-label="Search">
               <Search className="h-5 w-5 text-foreground" />
             </button>
-            <a href="/wishlist" className="relative hidden rounded-full p-2 transition-colors hover:bg-muted md:block" aria-label="Wishlist">
+            <Link to="/wishlist" className="relative hidden rounded-full p-2 transition-colors hover:bg-muted md:block" aria-label="Wishlist">
               <Heart className="h-5 w-5 text-foreground" />
               {wishlistCount > 0 && (
                 <span className="absolute -right-1 -top-1 flex h-5 w-5 items-center justify-center rounded-full bg-primary text-xs font-bold text-primary-foreground">
                   {wishlistCount}
                 </span>
               )}
-            </a>
+            </Link>
             <button className="hidden rounded-full p-2 transition-colors hover:bg-muted md:block" aria-label="Account">
               <User className="h-5 w-5 text-foreground" />
             </button>
