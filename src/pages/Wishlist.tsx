@@ -1,7 +1,7 @@
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import { useWishlist } from '@/context/WishlistContext';
-import { useCart } from '@/context/CartContext';
+
 import { Heart, ShoppingCart, Trash2, PawPrint } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { toast } from 'sonner';
