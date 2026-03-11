@@ -79,13 +79,13 @@ const Wishlist = () => {
                         <span className="text-sm text-muted-foreground line-through">${item.originalPrice}</span>
                       )}
                     </div>
-                    <button
-                      onClick={() => handleAddToCart(item)}
+                    <Link
+                      to="/shop"
                       className="flex w-full items-center justify-center gap-2 rounded-full bg-primary py-2 text-sm font-bold text-primary-foreground transition-transform hover:scale-[1.02]"
                     >
                       <ShoppingCart className="h-4 w-4" />
-                      Add to Cart
-                    </button>
+                      View in Shop
+                    </Link>
                   </div>
                 </motion.div>
               ))}
