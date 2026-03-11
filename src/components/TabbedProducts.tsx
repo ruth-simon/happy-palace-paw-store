@@ -1,64 +1,30 @@
-import { useState } from 'react';
-import productDogFood from '@/assets/product-dog-food.jpg';
-import productCatFood from '@/assets/product-cat-food.jpg';
-import productToy from '@/assets/product-toy.jpg';
-import productTreats from '@/assets/product-treats.jpg';
-import productGrooming from '@/assets/product-grooming.jpg';
-import { ShoppingCart, PawPrint, Heart } from 'lucide-react';
+import { useShopifyProducts } from '@/hooks/useShopifyProducts';
+import { useCartStore } from '@/stores/cartStore';
+import { ShoppingCart, PawPrint, Loader2 } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import ScrollReveal from './ScrollReveal';
 import { motion, AnimatePresence } from 'framer-motion';
-import { useCart } from '@/context/CartContext';
-import { useWishlist } from '@/context/WishlistContext';
-import { QuickViewModal, QuickViewButton } from './QuickView';
-
-const allProducts = {
-  'Cat Food': [
-    { name: 'Salmon Delight', image: productCatFood, price: 29.99 },
-    { name: 'Tuna Supreme', image: productCatFood, price: 32.99 },
-    { name: 'Chicken Feast', image: productCatFood, price: 27.99 },
-    { name: 'Indoor Formula', image: productCatFood, price: 34.99 },
-    { name: 'Kitten Growth', image: productCatFood, price: 28.99 },
-    { name: 'Grain-Free Mix', image: productCatFood, price: 36.99 },
-    { name: 'Senior Blend', image: productCatFood, price: 31.99 },
-    { name: 'Organic Choice', image: productCatFood, price: 39.99 },
-  ],
-  'Dog Food': [
-    { name: 'Beef & Rice', image: productDogFood, price: 44.99 },
-    { name: 'Lamb & Veggie', image: productDogFood, price: 47.99 },
-    { name: 'Chicken Pro', image: productDogFood, price: 42.99 },
-    { name: 'Puppy Formula', image: productDogFood, price: 39.99 },
-    { name: 'Weight Control', image: productDogFood, price: 49.99 },
-    { name: 'Active Plus', image: productDogFood, price: 52.99 },
-    { name: 'Senior Care', image: productDogFood, price: 46.99 },
-    { name: 'Grain Free', image: productDogFood, price: 54.99 },
-  ],
-  'Bird Food': [
-    { name: 'Seed Mix Pro', image: productToy, price: 14.99 },
-    { name: 'Pellet Blend', image: productTreats, price: 18.99 },
-    { name: 'Tropical Mix', image: productToy, price: 16.99 },
-    { name: 'Vitamin Seeds', image: productTreats, price: 19.99 },
-    { name: 'Canary Special', image: productToy, price: 12.99 },
-    { name: 'Parrot Delight', image: productGrooming, price: 21.99 },
-    { name: 'Finch Formula', image: productTreats, price: 15.99 },
-    { name: 'Organic Seeds', image: productToy, price: 17.99 },
-  ],
-};
-
-type TabKey = keyof typeof allProducts;
-
-interface QuickViewItem {
-  id: string;
-  name: string;
-  image: string;
-  price: number;
-  category: string;
-}
+import { toast } from 'sonner';
+import type { ShopifyProduct } from '@/lib/shopify';
 
 const TabbedProducts = () => {
-  const [activeTab, setActiveTab] = useState<TabKey>('Cat Food');
-  const { addItem } = useCart();
-  const { toggleItem, isInWishlist } = useWishlist();
-  const [quickView, setQuickView] = useState<QuickViewItem | null>(null);
+  const { products, loading } = useShopifyProducts(8);
+  const addItem = useCartStore(state => state.addItem);
+  const isLoading = useCartStore(state => state.isLoading);
+
+  const handleAddToCart = async (product: ShopifyProduct) => {
+    const variant = product.node.variants.edges[0]?.node;
+    if (!variant) return;
+    await addItem({
+      product,
+      variantId: variant.id,
+      variantTitle: variant.title,
+      price: variant.price,
+      quantity: 1,
+      selectedOptions: variant.selectedOptions || [],
+    });
+    toast.success(`Added ${product.node.title} to cart!`);
+  };
 
   return (
     <section className="py-16">
@@ -68,81 +34,74 @@ const TabbedProducts = () => {
             <PawPrint className="h-6 w-6 text-primary" />
           </div>
           <h2 className="mb-8 text-center text-3xl font-extrabold text-foreground">
-            Browse by <span className="text-primary">Pet Type</span>
+            Browse Our <span className="text-primary">Products</span>
           </h2>
         </ScrollReveal>
 
-        <ScrollReveal delay={0.1}>
-          <div className="mb-8 flex justify-center gap-2">
-            {(Object.keys(allProducts) as TabKey[]).map((tab) => (
-              <button
-                key={tab}
-                onClick={() => setActiveTab(tab)}
-                className={`rounded-full px-6 py-2 text-sm font-bold transition-all ${
-                  activeTab === tab
-                    ? 'bg-primary text-primary-foreground shadow-md'
-                    : 'bg-muted text-muted-foreground hover:bg-primary/10'
-                }`}
-              >
-                {tab}
-              </button>
-            ))}
+        {loading ? (
+          <div className="flex items-center justify-center py-12">
+            <Loader2 className="h-8 w-8 animate-spin text-primary" />
           </div>
-        </ScrollReveal>
+        ) : products.length === 0 ? (
+          <div className="flex flex-col items-center justify-center py-12 text-center">
+            <PawPrint className="mb-4 h-12 w-12 text-muted-foreground/40" />
+            <p className="text-lg font-bold text-foreground">No products found</p>
+            <p className="text-sm text-muted-foreground">Products will appear here once added to your store</p>
+          </div>
+        ) : (
+          <AnimatePresence mode="wait">
+            <motion.div
+              className="grid grid-cols-2 gap-4 md:grid-cols-4"
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -20 }}
+              transition={{ duration: 0.3 }}
+            >
+              {products.map((product, i) => {
+                const price = parseFloat(product.node.priceRange.minVariantPrice.amount);
+                const currency = product.node.priceRange.minVariantPrice.currencyCode;
+                const image = product.node.images.edges[0]?.node;
 
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={activeTab}
-            className="grid grid-cols-2 gap-4 md:grid-cols-4"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -20 }}
-            transition={{ duration: 0.3 }}
-          >
-            {allProducts[activeTab].map((product, i) => {
-              const productId = `${activeTab}-${i}`;
-              return (
-                <motion.div
-                  key={`${product.name}-${i}`}
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.3, delay: i * 0.05 }}
-                  className="group overflow-hidden rounded-2xl bg-card shadow-md transition-all hover:-translate-y-1 hover:shadow-xl"
-                >
-                  <div className="relative overflow-hidden">
-                    <img src={product.image} alt={product.name} className="h-44 w-full object-cover transition-transform group-hover:scale-110" />
-                    <button
-                      onClick={() => toggleItem({ id: productId, name: product.name, image: product.image, price: product.price })}
-                      className="absolute right-3 top-3 rounded-full bg-card/80 p-2 shadow-md transition-transform hover:scale-110"
-                      aria-label="Toggle wishlist"
-                    >
-                      <Heart className={`h-4 w-4 ${isInWishlist(productId) ? 'fill-primary text-primary' : 'text-muted-foreground'}`} />
-                    </button>
-                    <QuickViewButton onClick={() => setQuickView({ id: productId, name: product.name, image: product.image, price: product.price, category: activeTab })} />
-                    <button
-                      onClick={() => addItem({ id: productId, name: product.name, image: product.image, price: product.price })}
-                      className="absolute inset-x-0 bottom-0 flex items-center justify-center gap-2 bg-primary/90 py-2 text-sm font-bold text-primary-foreground opacity-0 transition-opacity group-hover:opacity-100"
-                    >
-                      <ShoppingCart className="h-4 w-4" />
-                      Add to Cart
-                    </button>
-                  </div>
-                  <div className="p-4">
-                    <h3 className="mb-1 text-sm font-bold text-foreground">{product.name}</h3>
-                    <p className="text-lg font-extrabold text-primary">${product.price}</p>
-                  </div>
-                </motion.div>
-              );
-            })}
-          </motion.div>
-        </AnimatePresence>
+                return (
+                  <motion.div
+                    key={product.node.id}
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.3, delay: i * 0.05 }}
+                    className="group overflow-hidden rounded-2xl bg-card shadow-md transition-all hover:-translate-y-1 hover:shadow-xl"
+                  >
+                    <Link to={`/product/${product.node.handle}`} className="block">
+                      <div className="relative overflow-hidden">
+                        {image ? (
+                          <img src={image.url} alt={image.altText || product.node.title} className="h-44 w-full object-cover transition-transform group-hover:scale-110" />
+                        ) : (
+                          <div className="flex h-44 items-center justify-center bg-muted">
+                            <PawPrint className="h-10 w-10 text-muted-foreground/30" />
+                          </div>
+                        )}
+                      </div>
+                    </Link>
+                    <div className="p-4">
+                      <Link to={`/product/${product.node.handle}`}>
+                        <h3 className="mb-1 text-sm font-bold text-foreground hover:text-primary transition-colors">{product.node.title}</h3>
+                      </Link>
+                      <p className="mb-3 text-lg font-extrabold text-primary">{currency} {price.toFixed(2)}</p>
+                      <button
+                        onClick={() => handleAddToCart(product)}
+                        disabled={isLoading}
+                        className="flex w-full items-center justify-center gap-2 rounded-xl bg-primary/90 py-2 text-sm font-bold text-primary-foreground transition-all hover:bg-primary disabled:opacity-50"
+                      >
+                        {isLoading ? <Loader2 className="h-4 w-4 animate-spin" /> : <ShoppingCart className="h-4 w-4" />}
+                        Add to Cart
+                      </button>
+                    </div>
+                  </motion.div>
+                );
+              })}
+            </motion.div>
+          </AnimatePresence>
+        )}
       </div>
-
-      <QuickViewModal
-        product={quickView}
-        open={!!quickView}
-        onOpenChange={(open) => { if (!open) setQuickView(null); }}
-      />
     </section>
   );
 };
