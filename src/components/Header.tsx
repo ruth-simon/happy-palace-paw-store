@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Search, User, ShoppingCart, Heart, PawPrint, Menu } from 'lucide-react';
 import { Link, useLocation } from 'react-router-dom';
-import { useCart } from '@/context/CartContext';
+import { useCartStore } from '@/stores/cartStore';
 import { useWishlist } from '@/context/WishlistContext';
 import SearchBar from '@/components/SearchBar';
 import {
