@@ -21,7 +21,8 @@ const navLinks = [
 ];
 
 const Header = () => {
-  const { totalItems, setIsOpen } = useCart();
+  const totalItems = useCartStore(state => state.items.reduce((sum, i) => sum + i.quantity, 0));
+  const setIsOpen = useCartStore(state => state.setIsOpen);
   const { totalItems: wishlistCount } = useWishlist();
   const [searchOpen, setSearchOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
