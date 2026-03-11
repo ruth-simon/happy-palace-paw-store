@@ -1,7 +1,7 @@
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import { useWishlist } from '@/context/WishlistContext';
-import { useCart } from '@/context/CartContext';
+
 import { Heart, ShoppingCart, Trash2, PawPrint } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { toast } from 'sonner';
@@ -9,12 +9,9 @@ import { motion, AnimatePresence } from 'framer-motion';
 
 const Wishlist = () => {
   const { items, removeItem } = useWishlist();
-  const { addItem: addToCart } = useCart();
 
-  const handleAddToCart = (item: typeof items[0]) => {
-    addToCart({ id: item.id, name: item.name, image: item.image, price: item.price });
-    toast.success(`${item.name} added to cart!`);
-  };
+  // Wishlist items can't easily be added to Shopify cart without variant info
+  // Just show a link to the product instead
 
   const handleRemove = (item: typeof items[0]) => {
     removeItem(item.id);
@@ -82,13 +79,13 @@ const Wishlist = () => {
                         <span className="text-sm text-muted-foreground line-through">${item.originalPrice}</span>
                       )}
                     </div>
-                    <button
-                      onClick={() => handleAddToCart(item)}
+                    <Link
+                      to="/shop"
                       className="flex w-full items-center justify-center gap-2 rounded-full bg-primary py-2 text-sm font-bold text-primary-foreground transition-transform hover:scale-[1.02]"
                     >
                       <ShoppingCart className="h-4 w-4" />
-                      Add to Cart
-                    </button>
+                      View in Shop
+                    </Link>
                   </div>
                 </motion.div>
               ))}

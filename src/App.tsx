@@ -4,9 +4,9 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
 import { AnimatePresence } from "framer-motion";
-import { CartProvider } from "@/context/CartContext";
 import { WishlistProvider } from "@/context/WishlistContext";
 import { RecentlyViewedProvider } from "@/context/RecentlyViewedContext";
+import { useCartSync } from "@/hooks/useCartSync";
 import CartSidebar from "@/components/CartSidebar";
 import BackToTop from "@/components/BackToTop";
 import PageTransition from "@/components/PageTransition";
@@ -34,22 +34,30 @@ const AnimatedRoutes = () => {
   );
 };
 
+const AppContent = () => {
+  useCartSync();
+
+  return (
+    <>
+      <Toaster />
+      <Sonner />
+      <CartSidebar />
+      <BackToTop />
+      <BrowserRouter>
+        <AnimatedRoutes />
+      </BrowserRouter>
+    </>
+  );
+};
+
 const App = () => (
   <QueryClientProvider client={queryClient}>
     <TooltipProvider>
-      <CartProvider>
-        <WishlistProvider>
-          <RecentlyViewedProvider>
-            <Toaster />
-            <Sonner />
-            <CartSidebar />
-            <BackToTop />
-            <BrowserRouter>
-              <AnimatedRoutes />
-            </BrowserRouter>
-          </RecentlyViewedProvider>
-        </WishlistProvider>
-      </CartProvider>
+      <WishlistProvider>
+        <RecentlyViewedProvider>
+          <AppContent />
+        </RecentlyViewedProvider>
+      </WishlistProvider>
     </TooltipProvider>
   </QueryClientProvider>
 );

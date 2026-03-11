@@ -1,95 +1,99 @@
-import { useState } from 'react';
-import productDogFood from '@/assets/product-dog-food.jpg';
-import productCatFood from '@/assets/product-cat-food.jpg';
-import productToy from '@/assets/product-toy.jpg';
-import productTreats from '@/assets/product-treats.jpg';
-import productGrooming from '@/assets/product-grooming.jpg';
-import { PawPrint, ShoppingCart, Heart } from 'lucide-react';
+import { useShopifyProducts } from '@/hooks/useShopifyProducts';
+import { useCartStore } from '@/stores/cartStore';
+import { PawPrint, ShoppingCart, Loader2 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import ScrollReveal from './ScrollReveal';
-import { useCart } from '@/context/CartContext';
-import { useWishlist } from '@/context/WishlistContext';
-import { QuickViewModal, QuickViewButton } from './QuickView';
-
-const products = [
-  { id: 'featured-0', name: 'Premium Dog Kibble', image: productDogFood, price: 49.99, sale: 34.99, discount: 30, category: 'Dog Food' },
-  { id: 'featured-1', name: 'Gourmet Cat Food', image: productCatFood, price: 39.99, sale: 29.99, discount: 25, category: 'Cat Food' },
-  { id: 'featured-2', name: 'Interactive Toy Set', image: productToy, price: 24.99, sale: 18.99, discount: 24, category: 'Toys' },
-  { id: 'featured-3', name: 'Organic Dog Treats', image: productTreats, price: 19.99, sale: 14.99, discount: 25, category: 'Treats' },
-  { id: 'featured-4', name: 'Grooming Essentials', image: productGrooming, price: 34.99, sale: 27.99, discount: 20, category: 'Grooming' },
-];
+import { toast } from 'sonner';
+import type { ShopifyProduct } from '@/lib/shopify';
 
 const FeaturedProducts = () => {
-  const { addItem } = useCart();
-  const { toggleItem, isInWishlist } = useWishlist();
-  const [quickView, setQuickView] = useState<typeof products[0] | null>(null);
+  const { products, loading } = useShopifyProducts(5);
+  const addItem = useCartStore(state => state.addItem);
+  const isLoading = useCartStore(state => state.isLoading);
+
+  const handleAddToCart = async (product: ShopifyProduct) => {
+    const variant = product.node.variants.edges[0]?.node;
+    if (!variant) return;
+    await addItem({
+      product,
+      variantId: variant.id,
+      variantTitle: variant.title,
+      price: variant.price,
+      quantity: 1,
+      selectedOptions: variant.selectedOptions || [],
+    });
+    toast.success(`Added ${product.node.title} to cart!`);
+  };
 
   return (
     <section id="products" className="py-16">
       <div className="container mx-auto px-4">
         <ScrollReveal>
           <div className="paw-divider mb-10">
-            <PawPrint className="h-6 w-6 text-teal" />
+            <PawPrint className="h-6 w-6 text-secondary" />
           </div>
           <h2 className="mb-2 text-center text-3xl font-extrabold text-foreground">
-            Today's <span className="text-teal">Fresh Products</span>
+            Today's <span className="text-secondary">Fresh Products</span>
           </h2>
           <p className="mb-10 text-center text-muted-foreground">
             Hand-picked healthy options for your beloved pets
           </p>
         </ScrollReveal>
 
-        <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
-          {products.map((product, i) => (
-            <ScrollReveal key={product.name} delay={i * 0.08}>
-              <Link
-                to="/product/1"
-                className="group block overflow-hidden rounded-2xl bg-card shadow-md transition-all hover:-translate-y-1 hover:shadow-xl"
-              >
-                <div className="relative overflow-hidden">
-                  <img src={product.image} alt={product.name} className="h-48 w-full object-cover transition-transform group-hover:scale-110" />
-                  <span className="absolute left-3 top-3 rounded-full bg-primary px-3 py-1 text-xs font-bold text-primary-foreground">
-                    -{product.discount}%
-                  </span>
-                  <button
-                    onClick={(e) => {
-                      e.preventDefault();
-                      toggleItem({ id: product.id, name: product.name, image: product.image, price: product.sale, originalPrice: product.price });
-                    }}
-                    className="absolute right-3 top-3 rounded-full bg-card/80 p-2 shadow-md transition-transform hover:scale-110"
-                    aria-label="Toggle wishlist"
-                  >
-                    <Heart className={`h-4 w-4 ${isInWishlist(product.id) ? 'fill-primary text-primary' : 'text-muted-foreground'}`} />
-                  </button>
-                  <QuickViewButton onClick={(e) => { e.preventDefault(); setQuickView(product); }} />
-                  <button
-                    onClick={(e) => {
-                      e.preventDefault();
-                      addItem({ id: product.id, name: product.name, image: product.image, price: product.sale });
-                    }}
-                    className="absolute bottom-3 right-3 rounded-full bg-teal p-2 text-primary-foreground opacity-0 shadow-md transition-opacity group-hover:opacity-100"
-                  >
-                    <ShoppingCart className="h-4 w-4" />
-                  </button>
-                </div>
-                <div className="p-4">
-                  <h3 className="mb-2 text-sm font-bold text-foreground">{product.name}</h3>
-                  <div className="flex items-center gap-2">
-                    <span className="text-lg font-extrabold text-primary">${product.sale}</span>
-                    <span className="text-sm text-muted-foreground line-through">${product.price}</span>
-                  </div>
-                </div>
-              </Link>
-            </ScrollReveal>
-          ))}
-        </div>
-      </div>
+        {loading ? (
+          <div className="flex items-center justify-center py-12">
+            <Loader2 className="h-8 w-8 animate-spin text-primary" />
+          </div>
+        ) : products.length === 0 ? (
+          <div className="flex flex-col items-center justify-center py-12 text-center">
+            <PawPrint className="mb-4 h-12 w-12 text-muted-foreground/40" />
+            <p className="text-lg font-bold text-foreground">No products yet</p>
+            <p className="text-sm text-muted-foreground">Products will appear here once added to the store</p>
+          </div>
+        ) : (
+          <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
+            {products.map((product, i) => {
+              const price = parseFloat(product.node.priceRange.minVariantPrice.amount);
+              const currency = product.node.priceRange.minVariantPrice.currencyCode;
+              const image = product.node.images.edges[0]?.node;
 
-      <QuickViewModal
-        product={quickView ? { id: quickView.id, name: quickView.name, image: quickView.image, price: quickView.sale, originalPrice: quickView.price, category: quickView.category } : null}
-        open={!!quickView}
-        onOpenChange={(open) => { if (!open) setQuickView(null); }}
-      />
+              return (
+                <ScrollReveal key={product.node.id} delay={i * 0.08}>
+                  <div className="group overflow-hidden rounded-2xl bg-card shadow-md transition-all hover:-translate-y-1 hover:shadow-xl">
+                    <Link to={`/product/${product.node.handle}`} className="block">
+                      <div className="relative overflow-hidden">
+                        {image ? (
+                          <img src={image.url} alt={image.altText || product.node.title} className="h-48 w-full object-cover transition-transform group-hover:scale-110" />
+                        ) : (
+                          <div className="flex h-48 items-center justify-center bg-muted">
+                            <PawPrint className="h-12 w-12 text-muted-foreground/30" />
+                          </div>
+                        )}
+                      </div>
+                    </Link>
+                    <div className="p-4">
+                      <Link to={`/product/${product.node.handle}`}>
+                        <h3 className="mb-2 text-sm font-bold text-foreground hover:text-primary transition-colors">{product.node.title}</h3>
+                      </Link>
+                      <div className="mb-3 flex items-center gap-2">
+                        <span className="text-lg font-extrabold text-primary">{currency} {price.toFixed(2)}</span>
+                      </div>
+                      <button
+                        onClick={() => handleAddToCart(product)}
+                        disabled={isLoading}
+                        className="flex w-full items-center justify-center gap-2 rounded-xl bg-primary py-2 text-sm font-bold text-primary-foreground transition-transform hover:scale-[1.02] disabled:opacity-50"
+                      >
+                        {isLoading ? <Loader2 className="h-4 w-4 animate-spin" /> : <ShoppingCart className="h-4 w-4" />}
+                        Add to Cart
+                      </button>
+                    </div>
+                  </div>
+                </ScrollReveal>
+              );
+            })}
+          </div>
+        )}
+      </div>
     </section>
   );
 };

@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Search, User, ShoppingCart, Heart, PawPrint, Menu } from 'lucide-react';
 import { Link, useLocation } from 'react-router-dom';
-import { useCart } from '@/context/CartContext';
+import { useCartStore } from '@/stores/cartStore';
 import { useWishlist } from '@/context/WishlistContext';
 import SearchBar from '@/components/SearchBar';
 import {
@@ -21,7 +21,8 @@ const navLinks = [
 ];
 
 const Header = () => {
-  const { totalItems, setIsOpen } = useCart();
+  const totalItems = useCartStore(state => state.items.reduce((sum, i) => sum + i.quantity, 0));
+  const setIsOpen = useCartStore(state => state.setIsOpen);
   const { totalItems: wishlistCount } = useWishlist();
   const [searchOpen, setSearchOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
