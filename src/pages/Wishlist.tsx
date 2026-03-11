@@ -9,12 +9,9 @@ import { motion, AnimatePresence } from 'framer-motion';
 
 const Wishlist = () => {
   const { items, removeItem } = useWishlist();
-  const { addItem: addToCart } = useCart();
 
-  const handleAddToCart = (item: typeof items[0]) => {
-    addToCart({ id: item.id, name: item.name, image: item.image, price: item.price });
-    toast.success(`${item.name} added to cart!`);
-  };
+  // Wishlist items can't easily be added to Shopify cart without variant info
+  // Just show a link to the product instead
 
   const handleRemove = (item: typeof items[0]) => {
     removeItem(item.id);
