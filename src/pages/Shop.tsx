@@ -184,7 +184,7 @@ const Shop = () => {
                         transition={{ duration: 0.3, delay: i * 0.03 }}
                         className="group overflow-hidden rounded-2xl bg-card shadow-md transition-all hover:-translate-y-1 hover:shadow-xl"
                       >
-                        <Link to={`/product/${product.node.handle}`} className="block">
+                      <Link to={`/product/${product.node.handle}`} className="block">
                           <div className="relative overflow-hidden">
                             {image ? (
                               <img
@@ -198,6 +198,26 @@ const Shop = () => {
                                 <PawPrint className="h-12 w-12 text-muted-foreground/30" />
                               </div>
                             )}
+                            <button
+                              onClick={(e) => {
+                                e.preventDefault();
+                                e.stopPropagation();
+                                toggleItem({
+                                  id: product.node.id,
+                                  name: product.node.title,
+                                  image: image?.url || '',
+                                  price,
+                                });
+                              }}
+                              className={`absolute right-3 top-3 rounded-full p-2 shadow-md transition-all hover:scale-110 ${
+                                isInWishlist(product.node.id)
+                                  ? 'bg-primary/90 text-primary-foreground'
+                                  : 'bg-card/80 text-muted-foreground backdrop-blur-sm hover:text-primary'
+                              }`}
+                              aria-label="Toggle wishlist"
+                            >
+                              <Heart className={`h-4 w-4 ${isInWishlist(product.node.id) ? 'fill-current' : ''}`} />
+                            </button>
                           </div>
                         </Link>
                         <div className="p-4">
