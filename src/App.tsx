@@ -13,6 +13,7 @@ import PageTransition from "@/components/PageTransition";
 import Index from "./pages/Index";
 import Shop from "./pages/Shop";
 import ProductDetail from "./pages/ProductDetail";
+import Collection from "./pages/Collection";
 import Wishlist from "./pages/Wishlist";
 import NotFound from "./pages/NotFound";
 
