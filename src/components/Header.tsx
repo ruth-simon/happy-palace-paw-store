@@ -16,8 +16,8 @@ import { cn } from '@/lib/utils';
 const navLinks = [
   { label: 'Home', to: '/' },
   { label: 'Products', to: '/shop' },
-  { label: 'Collections', to: '/shop#collections' },
-  { label: 'Blog', to: '/shop#blog' },
+  { label: 'Collections', to: '/collections/all' },
+  { label: 'Wishlist', to: '/wishlist' },
 ];
 
 const Header = () => {

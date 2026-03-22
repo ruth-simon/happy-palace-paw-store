@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
+import ProductReviews from '@/components/ProductReviews';
 import { ShoppingCart, Heart, Truck, Shield, RotateCcw, Minus, Plus, ChevronRight, Loader2, PawPrint } from 'lucide-react';
 import { toast } from 'sonner';
 import { useCartStore } from '@/stores/cartStore';
@@ -242,6 +243,9 @@ const ProductDetail = () => {
             </div>
           </div>
         </div>
+
+        {/* Reviews Section */}
+        <ProductReviews />
       </div>
 
       <Footer />
