@@ -18,6 +18,7 @@ const Shop = () => {
   const { products, loading } = useShopifyProducts(50);
   const addItem = useCartStore(state => state.addItem);
   const isLoading = useCartStore(state => state.isLoading);
+  const { toggleItem, isInWishlist } = useWishlist();
   const [priceRange, setPriceRange] = useState([0, 500]);
   const [sortBy, setSortBy] = useState<SortOption>('featured');
   const [showFilters, setShowFilters] = useState(false);
