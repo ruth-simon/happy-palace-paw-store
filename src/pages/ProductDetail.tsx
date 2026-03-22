@@ -243,6 +243,9 @@ const ProductDetail = () => {
             </div>
           </div>
         </div>
+
+        {/* Reviews Section */}
+        <ProductReviews />
       </div>
 
       <Footer />
